@@ -34,8 +34,8 @@ Quartus Prime 17.1 原理图输入（BDF）实现的 24 小时制数字钟，目
 | `CLOCK/clock.qsf`、`clock.sdc` | 引脚分配与 SDC 约束 |
 | `CLOCK/clock.vwf` | Quartus 波形仿真文件 |
 | `CLOCK/clock.sof` | 已编译好的配置文件，可直接下载到实验箱 |
-| `CLOCK/sim/` | ModelSim 后仿真：`tb_clock.v`、`run_sim.bat`、`run_sim.do`、`plot_wave.py`、测试数据与波形图 |
-| `img/` | 实验内容、实验箱连线图与实验讲义截图 |
+| `CLOCK/sim/` | ModelSim 后仿真：`tb_clock.v`、`run_sim.do` 与测试数据 `wave_count.csv` / `wave_scan.csv` |
+| `img/` | 实验内容、实验箱连线图、实验讲义截图与仿真波形图 |
 
 ## 编译与烧录
 
@@ -47,21 +47,17 @@ Quartus Prime 17.1 原理图输入（BDF）实现的 24 小时制数字钟，目
 
 ## 仿真
 
-`CLOCK/sim/run_sim.bat` 会做一次后仿真（post-fit，门级）：
-
-1. 先确保工程已编译，`CLOCK/simulation/qsim/clock.vo` 存在；
-2. 双击 `run_sim.bat`（脚本默认 ModelSim 32 位装在 `C:\intelFPGA\17.1\modelsim_ase\win32aloem`，路径不同请自行修改）；
-3. 运行 `python plot_wave.py`，用同目录下生成的 `wave_count.csv` / `wave_scan.csv` 画出波形图。
+`CLOCK/sim/` 中保留了 ModelSim 测试平台 `tb_clock.v`、运行脚本 `run_sim.do` 和仿真数据 `wave_count.csv` / `wave_scan.csv`；仿真波形图已放到 `img/` 目录。
 
 仿真覆盖计数链、动态扫描显示、秒→分进位、24 小时回零，以及 `K2K1` 时钟选择。波形结果如下（所有图片均使用英文文件名，避免中文路径在 Markdown 预览中无法显示）：
 
-![图7-3 计数链仿真波形](CLOCK/sim/fig7-3-count-chain.png)
+![图7-3 计数链仿真波形](img/fig7-3-count-chain.png)
 
-![图7-4 动态扫描显示波形](CLOCK/sim/fig7-4-dynamic-scan.png)
+![图7-4 动态扫描显示波形](img/fig7-4-dynamic-scan.png)
 
-![图7-5 秒到分进位波形](CLOCK/sim/fig7-5-sec-to-min-carry.png)
+![图7-5 秒到分进位波形](img/fig7-5-sec-to-min-carry.png)
 
-![图7-6 24小时回零波形](CLOCK/sim/fig7-6-24h-wrap.png)
+![图7-6 24小时回零波形](img/fig7-6-24h-wrap.png)
 
 ## 说明
 
