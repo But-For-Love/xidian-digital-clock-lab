@@ -1,0 +1,21 @@
+# Quartus Prime 编译数据库 / 缓存
+CLOCK/db/
+CLOCK/incremental_db/
+CLOCK/simulation/
+
+# Quartus Prime 编译产生的报告 / 临时文件
+*.rpt
+*.summary
+*.smsg
+*.done
+*.pin
+*.jdi
+*.sld
+
+# ModelSim / Questa 仿真工作库（由 run_sim.bat 自动生成）
+CLOCK/sim/work/
+CLOCK/sim/clock_vo.v
+
+# 临时文件
+*.qws
+*.bkp
